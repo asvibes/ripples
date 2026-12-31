@@ -163,11 +163,6 @@ button:disabled {
   font-size: 0.78rem;
 }
 
-.button-arrow {
-  font-family: var(--mono);
-  font-size: 1.12rem;
-}
-
 .panel-intro {
   color: #716657;
 }
@@ -201,11 +196,6 @@ button:disabled {
   font-weight: 700;
   letter-spacing: 0.19em;
   text-decoration: none;
-}
-
-.wordmark-spark {
-  color: var(--amber-bright);
-  font-size: 1.12rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -246,6 +246,7 @@
 /* Setup */
 .setup-screen {
   position: relative;
+  isolation: isolate;
   display: flex;
   min-height: 100svh;
   flex-direction: column;
@@ -318,15 +319,15 @@
   margin-bottom: 28px;
 }
 
-.progress-star {
+.progress-number {
   color: #65708a;
   font-family: var(--mono);
-  font-size: 1.15rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
 }
 
-.progress-star-lit {
+.progress-number-lit {
   color: var(--amber-bright);
-  text-shadow: 0 0 11px rgb(248 213 152 / 60%);
 }
 
 .progress-copy {
@@ -445,6 +446,10 @@
   justify-content: flex-start;
   min-height: 38px;
   color: var(--amber-bright);
+}
+
+.setup-error .setup-fallback {
+  width: 100%;
 }
 
 .setup-bottom-note {
@@ -751,10 +756,6 @@
   font-weight: 700;
   letter-spacing: 0.15em;
   cursor: pointer;
-}
-
-.room-brand .wordmark-spark {
-  font-size: 1rem;
 }
 
 .room-month-control {

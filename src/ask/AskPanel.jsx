@@ -66,7 +66,7 @@ export default function AskPanel() {
         proximity={250}
         onClick={() => setOpen(true)}
       >
-        ✦ Ask
+        Ask
       </SpecularButton>
     );
   }

@@ -1,7 +1,10 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import cities from "../data/cities.json";
+import Crosshair from "../components/Crosshair.jsx";
+import SpecularButton from "../components/SpecularButton.jsx";
 
 export default function Setup({ onBack, onLaunch, onDemo, loading, error }) {
+  const setupRef = useRef(null);
   const [step, setStep] = useState(1);
   const [username, setUsername] = useState("");
   const [city, setCity] = useState(cities[0].id);
@@ -18,13 +21,28 @@ export default function Setup({ onBack, onLaunch, onDemo, loading, error }) {
   }
 
   return (
-    <main className="setup-screen">
+    <main className="setup-screen" ref={setupRef}>
+      <Crosshair
+        containerRef={setupRef}
+        color="#ffffff"
+        targetEffect="lock"
+        thickness={1}
+        opacity={0.85}
+        smoothing={0.35}
+        showCoordinates
+        lineStyle="solid"
+        blendMode="normal"
+        gap={0}
+        fade={0}
+        clickPulse
+        hideCursor={false}
+      />
       <header className="setup-header">
-        <button className="button button-text back-button" onClick={step === 1 ? onBack : () => setStep(1)}>
-          <span aria-hidden="true">&lt;-</span> Back
-        </button>
+        <SpecularButton className="back-button" size="sm" onClick={step === 1 ? onBack : () => setStep(1)}>
+          Back
+        </SpecularButton>
         <a className="wordmark" href="#home" onClick={(event) => { event.preventDefault(); onBack(); }}>
-          <span className="wordmark-spark" aria-hidden="true">✦</span> RIPPLES
+          RIPPLES
         </a>
         <span className="setup-step-label">A SMALL ARRIVAL</span>
       </header>
@@ -34,10 +52,10 @@ export default function Setup({ onBack, onLaunch, onDemo, loading, error }) {
           {[1, 2].map((number) => (
             <span
               key={number}
-              className={`progress-star ${step >= number ? "progress-star-lit" : ""}`}
+              className={`progress-number ${step >= number ? "progress-number-lit" : ""}`}
               aria-hidden="true"
             >
-              *
+              {String(number).padStart(2, "0")}
             </span>
           ))}
           <span className="progress-copy">STEP {step} OF 2</span>
@@ -65,10 +83,9 @@ export default function Setup({ onBack, onLaunch, onDemo, loading, error }) {
                 value={username}
               />
             </div>
-            <button className="button button-primary setup-submit" type="submit">
+            <SpecularButton className="setup-submit" size="lg" type="submit">
               {username.trim() ? "Next: pick your sky" : "Continue without GitHub"}
-              <span aria-hidden="true" className="button-arrow">-&gt;</span>
-            </button>
+            </SpecularButton>
             <p className="setup-footnote">Only public repositories and public activity are requested.</p>
           </form>
         ) : (
@@ -99,15 +116,14 @@ export default function Setup({ onBack, onLaunch, onDemo, loading, error }) {
                 <button className="button button-text" disabled={loading} type="button" onClick={() => onLaunch(username, city)}>
                   Retry
                 </button>
-                <button className="button button-text" disabled={loading} type="button" onClick={() => onDemo(city)}>
+                <SpecularButton className="setup-fallback" size="sm" disabled={loading} type="button" onClick={() => onDemo(city)}>
                   Enter without code data
-                </button>
+                </SpecularButton>
               </div>
             )}
-            <button className="button button-primary setup-submit" disabled={loading} type="submit">
+            <SpecularButton className="setup-submit" size="lg" disabled={loading} type="submit">
               {loading ? "Finding your public activity..." : username.trim() ? "These are mine. Launch" : "Enter observatory without code data"}
-              {!loading && <span aria-hidden="true" className="button-arrow">-&gt;</span>}
-            </button>
+            </SpecularButton>
             <p className="setup-footnote">Your notes, goals, and letter stay in this browser.</p>
           </form>
         )}

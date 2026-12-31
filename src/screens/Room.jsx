@@ -125,7 +125,6 @@ export default function Room({
     <main className={`room-screen ${lampDimmed ? "room-dimmed" : ""}`}>
       <header className="room-topbar">
         <button className="room-brand" onClick={onBack} type="button" aria-label="Return to the Ripples landing page">
-          <span className="wordmark-spark" aria-hidden="true">✦</span>
           <span>RIPPLES</span>
         </button>
         <div className="room-month-control">
