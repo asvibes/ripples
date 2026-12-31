@@ -1,0 +1,4 @@
+{
+  "mode": "empty-by-design",
+  "note": "The demo includes real sky events but no seeded personal activity. User-specific GitHub numbers are fetched from GitHub's public API."
+}

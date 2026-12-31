@@ -1,0 +1,222 @@
+[
+  {
+    "month": 0,
+    "title": "Quadrantid meteor shower",
+    "date": "January 3, 2026",
+    "kind": "Meteor shower",
+    "icon": "Q",
+    "visibility": "local",
+    "visibilityLabel": "Visible from New Delhi, weather permitting",
+    "facts": [
+      "The American Meteor Society lists January 3 as the Quadrantids' 2026 maximum, within an activity period of December 26 to January 16.",
+      "The shower is best placed for northern skies. Its peak is brief, so the date is a prediction rather than a promise of meteors overhead."
+    ],
+    "sky": "I left a short appointment with the dark. It was not a long meeting, but you only had to look up.",
+    "source": {
+      "title": "American Meteor Society - 2026 meteor shower list",
+      "url": "https://www.amsmeteors.org/meteor-showers/2020-meteor-shower-list/"
+    }
+  },
+  {
+    "month": 1,
+    "title": "Annular solar eclipse",
+    "date": "February 17, 2026",
+    "kind": "Solar eclipse",
+    "icon": "A",
+    "visibility": "elsewhere",
+    "visibilityLabel": "Elsewhere - the annular path misses New Delhi",
+    "facts": [
+      "NASA lists an annular solar eclipse on February 17. At greatest eclipse, the Moon's antumbral shadow crosses the Southern Ocean near Antarctica.",
+      "The event's central path is far from India, so it is not an annular view from New Delhi."
+    ],
+    "sky": "Somewhere far south, the Sun wore a ring for a few minutes. I kept the invitation; the distance was the point.",
+    "source": {
+      "title": "NASA - Eclipses During 2026",
+      "url": "https://eclipse.gsfc.nasa.gov/OH/OH2026.html"
+    }
+  },
+  {
+    "month": 2,
+    "title": "Total lunar eclipse",
+    "date": "March 3, 2026",
+    "kind": "Lunar eclipse",
+    "icon": "T",
+    "visibility": "local",
+    "visibilityLabel": "Visible from New Delhi near moonrise",
+    "facts": [
+      "NASA's eclipse calculations give a total lunar eclipse on March 3, with totality from 11:04 to 12:03 UT.",
+      "India's Ministry of Earth Sciences says the eclipse is visible from most of India; in Delhi, the Moon rises during the later part of the event."
+    ],
+    "sky": "The Moon arrived late to the window, already carrying Earth's shadow. You have both been allowed to show up halfway through.",
+    "source": {
+      "title": "NASA - Eclipses During 2026",
+      "url": "https://eclipse.gsfc.nasa.gov/OH/OH2026.html"
+    },
+    "visibilitySource": {
+      "title": "India Ministry of Earth Sciences - March 3 lunar eclipse",
+      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2233077&reg=3&lang=1"
+    }
+  },
+  {
+    "month": 3,
+    "title": "Lyrid meteor shower",
+    "date": "April 22, 2026",
+    "kind": "Meteor shower",
+    "icon": "L",
+    "visibility": "local",
+    "visibilityLabel": "Visible from New Delhi, weather permitting",
+    "facts": [
+      "The American Meteor Society lists April 22 as the Lyrids' 2026 maximum and April 17-26 as the shower's activity period.",
+      "The Lyrids are best placed from northern latitudes. The listed maximum is a forecast, not a guaranteed hourly count."
+    ],
+    "sky": "A few old comet crumbs crossed the dark. Not every small thing has to become a whole constellation to count.",
+    "source": {
+      "title": "American Meteor Society - 2026 meteor shower list",
+      "url": "https://www.amsmeteors.org/meteor-showers/2020-meteor-shower-list/"
+    }
+  },
+  {
+    "month": 4,
+    "title": "Eta Aquariid meteor shower",
+    "date": "May 5, 2026",
+    "kind": "Meteor shower",
+    "icon": "E",
+    "visibility": "local",
+    "visibilityLabel": "Visible from New Delhi before dawn, weather permitting",
+    "facts": [
+      "The American Meteor Society gives May 5 as the Eta Aquariids' 2026 maximum, within an activity period of April 15 to May 27.",
+      "The shower can be seen from north of the equator, usually at more moderate rates than from the southern tropics."
+    ],
+    "sky": "Those bright little arrivals were not trying to stay. Maybe that is why they were easy to notice.",
+    "source": {
+      "title": "American Meteor Society - 2026 meteor shower list",
+      "url": "https://www.amsmeteors.org/meteor-showers/2020-meteor-shower-list/"
+    }
+  },
+  {
+    "month": 5,
+    "title": "June solstice",
+    "date": "June 21, 2026",
+    "kind": "Season marker",
+    "icon": "S",
+    "visibility": "local",
+    "visibilityLabel": "A local season marker - not a night-sky spectacle",
+    "facts": [
+      "The U.S. Naval Observatory calculates the June solstice at 08:24 UT on June 21 (13:54 in New Delhi).",
+      "A solstice marks the Sun reaching its farthest north or south position in Earth's sky during the year."
+    ],
+    "sky": "The light reached its longest northern pause. Even the Sun has a season for standing still before turning.",
+    "source": {
+      "title": "U.S. Naval Observatory - Earth's seasons in 2026",
+      "url": "https://aa.usno.navy.mil/calculated/seasons?year=2026&tz=0&tz_label=true&tz_sign=1&dst=false"
+    }
+  },
+  {
+    "month": 6,
+    "title": "Earth at aphelion",
+    "date": "July 6, 2026",
+    "kind": "Orbit marker",
+    "icon": "O",
+    "visibility": "elsewhere",
+    "visibilityLabel": "Elsewhere - an orbital marker, not visible to the naked eye",
+    "facts": [
+      "The U.S. Naval Observatory lists Earth's aphelion on July 6 at 17:30 UT.",
+      "Aphelion is the point in Earth's orbit farthest from the Sun; the orbital change is not a visible sky flash."
+    ],
+    "sky": "The distance between Earth and the Sun stretched to its yearly maximum. A quiet milestone can still be a real one.",
+    "source": {
+      "title": "U.S. Naval Observatory - Earth's seasons in 2026",
+      "url": "https://aa.usno.navy.mil/calculated/seasons?year=2026&tz=0&tz_label=true&tz_sign=1&dst=false"
+    }
+  },
+  {
+    "month": 7,
+    "title": "Total solar eclipse",
+    "date": "August 12, 2026",
+    "kind": "Solar eclipse",
+    "icon": "T",
+    "visibility": "elsewhere",
+    "visibilityLabel": "Elsewhere - totality crosses the Arctic, Iceland and Spain",
+    "facts": [
+      "NASA lists a total solar eclipse on August 12. The path of totality crosses the Arctic and North Atlantic, including Iceland and Spain.",
+      "New Delhi is outside the eclipse path; the Sun must never be viewed directly without certified solar protection."
+    ],
+    "sky": "The shadow crossed another part of the world. You did not have to see it for it to belong to the same orbit.",
+    "source": {
+      "title": "NASA - Eclipses During 2026",
+      "url": "https://eclipse.gsfc.nasa.gov/OH/OH2026.html"
+    }
+  },
+  {
+    "month": 8,
+    "title": "September equinox",
+    "date": "September 23, 2026",
+    "kind": "Season marker",
+    "icon": "E",
+    "visibility": "local",
+    "visibilityLabel": "A local season marker - not a night-sky spectacle",
+    "facts": [
+      "The U.S. Naval Observatory calculates the September equinox at 00:05 UT on September 23 (05:35 in New Delhi).",
+      "An equinox marks the Sun crossing Earth's celestial equator; it is a seasonal marker, not a single object to spot."
+    ],
+    "sky": "Light and dark found their balance point for a moment. You are allowed to take a breath at the middle, too.",
+    "source": {
+      "title": "U.S. Naval Observatory - Earth's seasons in 2026",
+      "url": "https://aa.usno.navy.mil/calculated/seasons?year=2026&tz=0&tz_label=true&tz_sign=1&dst=false"
+    }
+  },
+  {
+    "month": 9,
+    "title": "Orionid meteor shower",
+    "date": "October 23, 2026",
+    "kind": "Meteor shower",
+    "icon": "O",
+    "visibility": "local",
+    "visibilityLabel": "Visible from New Delhi after midnight, weather permitting",
+    "facts": [
+      "The American Meteor Society lists October 23 as the Orionids' 2026 maximum, within an activity period of October 2 to November 12.",
+      "The shower is best observed after midnight. The predicted maximum is not a guaranteed number of meteors."
+    ],
+    "sky": "The sky kept moving while the night went on. You do not need to be finished to be in motion.",
+    "source": {
+      "title": "American Meteor Society - 2026 meteor shower list",
+      "url": "https://www.amsmeteors.org/meteor-showers/2020-meteor-shower-list/"
+    }
+  },
+  {
+    "month": 10,
+    "title": "Leonid meteor shower",
+    "date": "November 18, 2026",
+    "kind": "Meteor shower",
+    "icon": "L",
+    "visibility": "local",
+    "visibilityLabel": "Visible from New Delhi after midnight, weather permitting",
+    "facts": [
+      "The American Meteor Society lists November 18 as the Leonids' 2026 maximum, within an activity period of October 28 to December 7.",
+      "The shower is best seen after midnight. Its listed rate is an estimate under ideal dark-sky conditions."
+    ],
+    "sky": "A streak is brief; the fact that it ended does not mean it never crossed your sky.",
+    "source": {
+      "title": "American Meteor Society - 2026 meteor shower list",
+      "url": "https://www.amsmeteors.org/meteor-showers/2020-meteor-shower-list/"
+    }
+  },
+  {
+    "month": 11,
+    "title": "Geminid meteor shower",
+    "date": "December 14, 2026",
+    "kind": "Meteor shower",
+    "icon": "G",
+    "visibility": "local",
+    "visibilityLabel": "Visible from New Delhi after midnight, weather permitting",
+    "facts": [
+      "The American Meteor Society lists December 14 as the Geminids' 2026 maximum, within an activity period of December 1 to 21.",
+      "The Geminids are one of the year's major showers. The actual display depends on local darkness, weather, and timing."
+    ],
+    "sky": "Here is the last shower of this little calendar. I kept a place for your reply, if you have one.",
+    "source": {
+      "title": "American Meteor Society - 2026 meteor shower list",
+      "url": "https://www.amsmeteors.org/meteor-showers/2020-meteor-shower-list/"
+    }
+  }
+]

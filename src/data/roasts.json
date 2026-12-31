@@ -1,0 +1,15 @@
+{
+  "goalPile": [
+    "You put {count} goals in the let-go pile. That is not a roadmap; it is a very tidy museum.",
+    "{count} plans made it to the archive. At least your ambitions have excellent record-keeping."
+  ],
+  "publicCommits": [
+    "You did ship {count} public commits. The stars noticed; your README may still be waiting for a sequel."
+  ],
+  "promise": [
+    "What did you swear you'd do? \"{promise}\" is still orbiting the to-do list."
+  ],
+  "kind": [
+    "You showed up to look at the year honestly. That counts as a real beginning."
+  ]
+}
