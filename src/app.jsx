@@ -154,7 +154,6 @@ export default function App() {
   if (page === "landing") {
     return (
       <Landing
-        hasSavedStory={storedHasGitHubData(story)}
         onBegin={() => {
           setSetupError("");
           setDemoMode(false);

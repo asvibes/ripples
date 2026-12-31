@@ -1,8 +1,9 @@
 import React from "react";
 import GradientText from "../components/GradientText.jsx";
 import PixelSnow from "../components/PixelSnow.jsx";
+import SpecularButton from "../components/SpecularButton.jsx";
 
-export default function Landing({ onBegin, onDemo, hasSavedStory }) {
+export default function Landing({ onBegin, onDemo }) {
   return (
     <main className="landing-screen">
       <div className="landing-sky" aria-hidden="true">
@@ -52,12 +53,29 @@ export default function Landing({ onBegin, onDemo, hasSavedStory }) {
           Not all of these were my finest moments. Enter at your own risk.
         </p>
         <div className="landing-actions">
-          <button className="button button-primary landing-cta" onClick={onBegin}>
-            <span>{hasSavedStory ? "Return to my observatory" : "Open my observatory"}</span>
-            <span aria-hidden="true" className="button-arrow">-&gt;</span>
-          </button>
+          <SpecularButton
+            className="landing-cta"
+            size="lg"
+            radius={18}
+            tint="#ffffff"
+            tintOpacity={0.04}
+            textColor="#f5f5f5"
+            lineColor="#ffffff"
+            baseColor="#525252"
+            intensity={1}
+            idleIntensity={0.35}
+            shineSize={10}
+            shineFade={34}
+            thickness={1.2}
+            glow={1}
+            followMouse
+            proximity={250}
+            onClick={onBegin}
+          >
+            Unlock the night sky
+          </SpecularButton>
           <button className="button button-text" onClick={onDemo}>
-            Peek at my year <span aria-hidden="true">-&gt;</span>
+            Peek at my year
           </button>
         </div>
         <p className="landing-privacy">

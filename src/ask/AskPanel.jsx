@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import "../styles/ask.css";
+import SpecularButton from "../components/SpecularButton.jsx";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3001";
 const EXAMPLES = [
@@ -45,7 +46,29 @@ export default function AskPanel() {
   }
 
   if (!open) {
-    return <button className="button button-primary ask-launch" onClick={() => setOpen(true)} type="button">✦ Ask</button>;
+    return (
+      <SpecularButton
+        className="ask-launch"
+        size="md"
+        radius={18}
+        tint="#ffffff"
+        tintOpacity={0.04}
+        textColor="#f5f5f5"
+        lineColor="#ffffff"
+        baseColor="#525252"
+        intensity={1}
+        idleIntensity={0.35}
+        shineSize={10}
+        shineFade={34}
+        thickness={1.2}
+        glow={1}
+        followMouse
+        proximity={250}
+        onClick={() => setOpen(true)}
+      >
+        ✦ Ask
+      </SpecularButton>
+    );
   }
 
   return (
