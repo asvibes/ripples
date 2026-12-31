@@ -1,10 +1,5 @@
 import React, { useEffect } from "react";
-
-const progressSteps = [
-  "Opening the hand-checked 2026 sky almanac",
-  "Lining up your selected city",
-  "Keeping your journal close to home",
-];
+import LightTunnel from "../components/LightTunnel.jsx";
 
 export default function BigBang({ onComplete }) {
   useEffect(() => {
@@ -15,26 +10,39 @@ export default function BigBang({ onComplete }) {
 
   return (
     <main className="bigbang-screen" aria-label="Opening the observatory">
-      <div className="bigbang-orbit orbit-one" aria-hidden="true" />
-      <div className="bigbang-orbit orbit-two" aria-hidden="true" />
-      <div className="bigbang-core" aria-hidden="true" />
-      <div className="bigbang-stars" aria-hidden="true">
-        {Array.from({ length: 36 }, (_, index) => <i key={index} style={{ "--i": index }} />)}
-      </div>
-      <section className="bigbang-copy">
-        <p className="eyebrow">A LITTLE LIGHT, THEN THE WHOLE SKY</p>
-        <h1>Finding your place<br />in the year.</h1>
-        <div className="bigbang-steps">
-          {progressSteps.map((text, index) => (
-            <p key={text} style={{ animationDelay: `${0.8 + index * 1.25}s` }}>
-              <span aria-hidden="true">0{index + 1}</span> {text}
-            </p>
-          ))}
-        </div>
-        <button className="button button-text bigbang-skip" onClick={onComplete}>
-          Skip the stargazing <span aria-hidden="true">-&gt;</span>
-        </button>
-      </section>
+      <LightTunnel
+        className="bigbang-tunnel"
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
+        cableColor="#ffffff"
+        pulseColor="#ffffff"
+        cableCount={56}
+        pulseDensity={0.5}
+        flowDirection="inward"
+        mouseInteraction
+        clickSurge
+        tunnelColor="#ffffff"
+        tunnelOpacity={0}
+        speed={0.1}
+        pulseSpeed={2}
+        pulseLength={0.28}
+        pulseBlend={0.6}
+        pulseWidth={1}
+        thickness={0.35}
+        rimWidth={0.15}
+        waviness={0.3}
+        sway={0.5}
+        bend={0.4}
+        glow={1}
+        size={1}
+        fadeNear={0.5}
+        fadeFar={2}
+        brightness={1}
+        colorVariance
+        grain={false}
+        mouseStrength={0.1}
+        intro
+        lightMode={false}
+      />
     </main>
   );
 }
