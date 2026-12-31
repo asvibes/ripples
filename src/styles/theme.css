@@ -3,9 +3,9 @@
   font-family: "Trebuchet MS", "Segoe UI", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --night: #10172d;
-  --night-soft: #18213b;
-  --night-mid: #202c49;
+  --night: #000000;
+  --night-soft: #000000;
+  --night-mid: #000000;
   --ink: #f6f0dd;
   --muted: #b1b4c3;
   --muted-deep: #858ca5;

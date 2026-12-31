@@ -31,10 +31,8 @@ export default function Landing({ onBegin, onDemo, hasSavedStory }) {
 
       <header className="landing-header">
         <a className="wordmark" href="#home" aria-label="Ripples home">
-          <span className="wordmark-spark" aria-hidden="true">✦</span>
           RIPPLES
         </a>
-        <span className="landing-edition">A FIELD NOTE FROM 2026</span>
       </header>
 
       <section className="landing-copy" aria-labelledby="landing-title">
@@ -67,10 +65,6 @@ export default function Landing({ onBegin, onDemo, hasSavedStory }) {
         </p>
       </section>
 
-      <div className="landing-footer" aria-hidden="true">
-        <span>LOOK UP, THEN LOOK BACK</span>
-        <span>EST. ONE VERY LONG ORBIT AGO</span>
-      </div>
     </main>
   );
 }

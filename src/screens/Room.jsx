@@ -30,6 +30,7 @@ export default function Room({
   patchStory,
   onBack,
   onRefresh,
+  onSignOut,
   refreshMessage,
   storageWarning,
   loading,
@@ -137,6 +138,17 @@ export default function Room({
         <div className="room-topbar-end">
           {demoMode ? <span className="demo-pill">PEEK MODE</span> : story.profile ? <span className="room-handle">@{story.username}</span> : <span className="demo-pill">NO GITHUB DATA</span>}
           <button className="ending-shortcut" onClick={jumpToEnding} type="button">Skip to the ending <span aria-hidden="true">-&gt;</span></button>
+          <button
+            className="sign-out-button"
+            onClick={() => {
+              if (window.confirm("Sign out and remove this browser's saved GitHub activity, notes, and recap?")) {
+                onSignOut();
+              }
+            }}
+            type="button"
+          >
+            Sign out
+          </button>
         </div>
       </header>
 

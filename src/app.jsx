@@ -1,7 +1,7 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import events2026 from "./data/events-2026.json";
 import { fetchGitHubYear, summarizeMonth } from "./lib/github.js";
-import { readStory, writeStory } from "./lib/storage.js";
+import { createEmptyStory, readStory, STORAGE_KEY, writeStory } from "./lib/storage.js";
 import BigBang from "./screens/BigBang.jsx";
 import Landing from "./screens/Landing.jsx";
 import Room from "./screens/Room.jsx";
@@ -19,6 +19,7 @@ export default function App() {
   const [refreshMessage, setRefreshMessage] = useState("");
   const [storageWarning, setStorageWarning] = useState(stored.warning);
   const [storageWriteBlocked, setStorageWriteBlocked] = useState(stored.writeBlocked);
+  const sessionGeneration = useRef(0);
 
   const story = stored.story;
   const monthEvent = events2026[month];
@@ -109,19 +110,44 @@ export default function App() {
       setRefreshMessage("Add a GitHub username in Setup to load public activity.");
       return;
     }
+    const generation = sessionGeneration.current;
     setRefreshMessage("");
     setLoading(true);
     try {
       const data = await fetchGitHubYear(story.username);
+      if (generation !== sessionGeneration.current) return;
       patchStory({ ...data, city: story.city });
       setDemoMode(false);
       setRefreshMessage("Public GitHub data refreshed.");
     } catch (error) {
-      setRefreshMessage(error instanceof Error ? error.message : "GitHub could not refresh this profile.");
+      if (generation === sessionGeneration.current) {
+        setRefreshMessage(error instanceof Error ? error.message : "GitHub could not refresh this profile.");
+      }
     } finally {
-      setLoading(false);
+      if (generation === sessionGeneration.current) setLoading(false);
     }
   }, [patchStory, story.city, story.username]);
+
+  const signOut = useCallback(() => {
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch (error) {
+      console.error("Could not clear the saved Ripples journal during sign out.", error);
+      setStorageWarning("Sign out could not clear this browser's saved data. You are still signed in; please try again.");
+      return;
+    }
+
+    sessionGeneration.current += 1;
+    setStored({ story: createEmptyStory(), warning: "", writeBlocked: false });
+    setStorageWriteBlocked(true);
+    setStorageWarning("");
+    setSetupError("");
+    setRefreshMessage("");
+    setLoading(false);
+    setDemoMode(false);
+    setMonth(0);
+    setPage("landing");
+  }, []);
 
   const enterRoom = useCallback(() => setPage("room"), []);
 
@@ -164,6 +190,7 @@ export default function App() {
       onBack={() => { setPage("landing"); setDemoMode(false); }}
       onMonthChange={selectMonth}
       onRefresh={refreshGitHub}
+      onSignOut={signOut}
       patchStory={patchStory}
       refreshMessage={refreshMessage}
       story={visibleStory}
