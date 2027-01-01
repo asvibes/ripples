@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import cities from "../data/cities.json";
 import Crosshair from "../components/Crosshair.jsx";
+import Lightfall from "../components/Lightfall.jsx";
 import SpecularButton from "../components/SpecularButton.jsx";
 
 export default function Setup({ onBack, onLaunch, onDemo, loading, error }) {
@@ -22,6 +23,32 @@ export default function Setup({ onBack, onLaunch, onDemo, loading, error }) {
 
   return (
     <main className="setup-screen" ref={setupRef}>
+      <Lightfall
+        className="setup-lightfall"
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
+        colors={["#ffffff"]}
+        backgroundColor="#94a3b8"
+        speed={0.3}
+        streakCount={2}
+        streakWidth={0.8}
+        twinkle={0.3}
+        backgroundGlow={0.1}
+        headGlow={0.6}
+        bloom={0.35}
+        mouseInteraction={false}
+        holdToWarp
+        intro
+        streakLength={1}
+        density={0.6}
+        glow={1}
+        depth={0.5}
+        zoom={3}
+        mouseStrength={0.4}
+        mouseRadius={0.45}
+        lens={0.5}
+        fade={0}
+        lightMode={false}
+      />
       <Crosshair
         containerRef={setupRef}
         color="#ffffff"
@@ -41,9 +68,6 @@ export default function Setup({ onBack, onLaunch, onDemo, loading, error }) {
         <SpecularButton className="back-button" size="sm" onClick={step === 1 ? onBack : () => setStep(1)}>
           Back
         </SpecularButton>
-        <a className="wordmark" href="#home" onClick={(event) => { event.preventDefault(); onBack(); }}>
-          RIPPLES
-        </a>
         <span className="setup-step-label">A SMALL ARRIVAL</span>
       </header>
 
@@ -129,9 +153,6 @@ export default function Setup({ onBack, onLaunch, onDemo, loading, error }) {
         )}
       </div>
 
-      <p className="setup-bottom-note" aria-live="polite">
-        {error ? "Your observatory is still here when you are ready." : "No account to create. No secret keys to share."}
-      </p>
     </main>
   );
 }
