@@ -5,8 +5,10 @@ import Calendar from "../room/Calendar.jsx";
 import Character from "../room/Character.jsx";
 import Computer from "../room/Computer.jsx";
 import Journal from "../room/Journal.jsx";
+import PixelArtSprite from "../room/PixelArtSprite.jsx";
 import Plant from "../room/Plant.jsx";
 import SkyWindow from "../room/SkyWindow.jsx";
+import { COMPUTER_DESK_SPRITE, OBSERVATORY_WINDOW_SPRITE } from "../room/sprites.js";
 import { MONTHS } from "../lib/months.js";
 
 const OBJECTS = [
@@ -227,17 +229,8 @@ export default function Room({
             </div>
 
             <button className="room-object window-object" onClick={(event) => openPanel("window", event)} type="button">
+              <PixelArtSprite className="window-pixel-art" sprite={OBSERVATORY_WINDOW_SPRITE} trimTransparent />
               <span className="object-label"><span className="object-index">01 / WINDOW</span><span className="object-arrow">-&gt;</span></span>
-              <span className="window-frame">
-                <span className="window-glass">
-                  <span className="window-stars" />
-                  <span className="window-moon" />
-                  <span className="window-mountain" />
-                  <span className="window-hill" />
-                  <span className="window-firefly" />
-                </span>
-                <span className="window-sill"><i /><i /><i /></span>
-              </span>
               <span className="window-caption">{event.kind.toUpperCase()} / {event.date.toUpperCase()}</span>
             </button>
 
@@ -259,21 +252,7 @@ export default function Room({
 
             <div className="desk-area">
               <button className="room-object desk-object" onClick={(event) => openPanel("computer", event)} type="button">
-                <span className="desk-monitor">
-                  <span className="monitor-screen">
-                    <span className="terminal-mark">&gt;_</span>
-                    <span className="terminal-line terminal-line-one" />
-                    <span className="terminal-line terminal-line-two" />
-                    <span className="terminal-line terminal-line-three" />
-                    <span className="terminal-cursor" />
-                  </span>
-                  <span className="monitor-base" />
-                </span>
-                <span className="desk-books"><i /><i /><i /></span>
-                <span className="desk-cup"><i /></span>
-                <span className="desk-top" />
-                <span className="desk-leg desk-leg-left" />
-                <span className="desk-leg desk-leg-right" />
+                <PixelArtSprite className="desk-pixel-art" sprite={COMPUTER_DESK_SPRITE} />
                 <span className="object-label"><span className="object-index">03 / COMPUTER</span><span className="object-arrow">-&gt;</span></span>
               </button>
             </div>
@@ -323,11 +302,19 @@ export default function Room({
             id="mobile-area-panel"
             role="tabpanel"
           >
-            <div className="mobile-area-art" aria-hidden="true">
-              <span className="mobile-art-orbit" />
-              <span className="mobile-art-moon" />
-              <span className="mobile-art-horizon" />
-              <span className="mobile-art-symbol">{mobileArea === "window" ? event.icon : mobileArea === "computer" ? ">_" : "*"}</span>
+            <div className={`mobile-area-art${mobileArea === "window" || mobileArea === "computer" ? " mobile-area-art-sprite" : ""}`} aria-hidden="true">
+              {mobileArea === "window" ? (
+                <PixelArtSprite className="mobile-pixel-sprite" sprite={OBSERVATORY_WINDOW_SPRITE} trimTransparent />
+              ) : mobileArea === "computer" ? (
+                <PixelArtSprite className="mobile-pixel-sprite" sprite={COMPUTER_DESK_SPRITE} />
+              ) : (
+                <>
+                  <span className="mobile-art-orbit" />
+                  <span className="mobile-art-moon" />
+                  <span className="mobile-art-horizon" />
+                  <span className="mobile-art-symbol">*</span>
+                </>
+              )}
             </div>
             {mobileArea === "window" && (
               <div className="mobile-area-copy">

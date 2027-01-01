@@ -908,6 +908,18 @@
   text-align: left;
 }
 
+.pixel-art-sprite {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.window-pixel-art {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 18px rgb(11 14 29 / 34%));
+}
+
 .window-frame {
   position: relative;
   display: block;
@@ -1199,6 +1211,16 @@
   display: block;
   width: 100%;
   padding: 0 0 34px;
+}
+
+.desk-pixel-art {
+  width: min(100%, 330px);
+  height: auto;
+  margin: 0 auto;
+}
+
+.desk-object .object-label {
+  margin-top: 5px;
 }
 
 .desk-monitor {
@@ -3119,6 +3141,10 @@
     width: 49%;
   }
 
+.window-pixel-art {
+  filter: drop-shadow(0 7px 10px rgb(11 14 29 / 34%));
+}
+
   .window-frame {
     height: clamp(139px, 40vw, 185px);
     padding: 8px;
@@ -3166,6 +3192,10 @@
     width: 34%;
     min-width: 0;
   }
+
+.desk-pixel-art {
+  width: min(100%, 230px);
+}
 
   .desk-monitor {
     height: clamp(99px, 26vw, 127px);
@@ -3392,6 +3422,26 @@
     content: "";
   }
 
+.mobile-area-art-sprite {
+  border-bottom: 0;
+  background: transparent;
+}
+
+.mobile-area-art-sprite::before,
+.mobile-area-art-sprite::after {
+  display: none;
+}
+
+.mobile-pixel-sprite {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  transform: translate(-50%, -50%);
+}
+
   .mobile-art-orbit {
     position: absolute;
     top: 18px;
@@ -3451,6 +3501,10 @@
       radial-gradient(circle at 78% 34%, rgb(247 232 196 / 85%) 1px, transparent 2px),
       linear-gradient(180deg, #1a2541, #313a55 78%, #765d5b);
   }
+
+.mobile-area-card-computer .mobile-area-art-sprite {
+  background: transparent;
+}
 
   .mobile-area-card-computer .mobile-art-orbit {
     width: 120px;
