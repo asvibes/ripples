@@ -8,6 +8,7 @@ import Journal from "../room/Journal.jsx";
 import PixelArtSprite from "../room/PixelArtSprite.jsx";
 import Plant from "../room/Plant.jsx";
 import SkyWindow from "../room/SkyWindow.jsx";
+import { BOOKSHELF_SPRITE } from "../room/bookshelfSprite.js";
 import { COMPUTER_DESK_SPRITE, OBSERVATORY_WINDOW_SPRITE } from "../room/sprites.js";
 import { MONTHS } from "../lib/months.js";
 
@@ -22,6 +23,26 @@ const MOBILE_OBJECTS = [
   { id: "computer", label: "Computer" },
   { id: "journal", label: "Journal" },
 ];
+
+const WALL_WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
+
+function getWallCalendarDays(month) {
+  const firstDay = new Date(Date.UTC(2026, month, 1));
+  const firstVisibleDay = new Date(Date.UTC(2026, month, 1 - firstDay.getUTCDay()));
+  return Array.from({ length: 42 }, (_, index) => {
+    const date = new Date(firstVisibleDay);
+    date.setUTCDate(firstVisibleDay.getUTCDate() + index);
+    return {
+      dateKey: date.toISOString(),
+      day: date.getUTCDate(),
+      inMonth: date.getUTCMonth() === month,
+    };
+  });
+}
+
+function getWallCalendarEventDay(event) {
+  return Number(event?.date.match(/\b(\d{1,2}),\s*2026\b/)?.[1]);
+}
 
 export default function Room({
   story,
@@ -51,6 +72,8 @@ export default function Room({
   const nextMonth = (month + 1) % 12;
   const isBusy = monthlyActivity.coverage === "within-window" && monthlyActivity.commitCount > 0;
   const isQuiet = monthlyActivity.coverage === "within-window" && monthlyActivity.commitCount === 0;
+  const wallCalendarDays = getWallCalendarDays(month);
+  const wallCalendarEventDay = getWallCalendarEventDay(event);
 
   useEffect(() => {
     if (activePanel) {
@@ -235,18 +258,32 @@ export default function Room({
             </button>
 
             <div className="calendar-hanging">
-              <button className="room-object wall-calendar" onClick={(event) => openPanel("calendar", event)} type="button">
-                <span className="calendar-rings"><i /><i /><i /></span>
-                <span className="wall-calendar-head">A YEAR OF SMALL ORBITS</span>
-                <span className="wall-calendar-grid">
-                  {MONTHS.map((name, index) => (
-                    <span className={`${index === month ? "wall-calendar-current" : ""} ${story.visited?.includes(index) ? "wall-calendar-visited" : ""}`} key={name}>
-                      <i>{name.slice(0, 1)}</i>
-                      {story.visited?.includes(index) && <b aria-hidden="true">.</b>}
+              <button aria-label={`Open calendar dashboard; wall calendar shows ${MONTHS[month]} 2026.`} className="room-object wall-calendar" onClick={(event) => openPanel("calendar", event)} type="button">
+              <span className="calendar-rings"><i /><i /><i /></span>
+              <span className="wall-calendar-artwork"><img src="/images/calendar-florals.webp" alt="" /></span>
+              <span className="wall-calendar-head">{MONTHS[month]} <small>2026</small></span>
+              <span className="wall-calendar-weekdays" aria-hidden="true">
+                {WALL_WEEKDAYS.map((weekday, index) => <i key={`${weekday}-${index}`}>{weekday}</i>)}
+              </span>
+              <span className="wall-calendar-dates" aria-hidden="true">
+                {wallCalendarDays.map((calendarDate) => {
+                  const isEventDate = calendarDate.inMonth && calendarDate.day === wallCalendarEventDay;
+                  const classes = [
+                    "wall-calendar-date",
+                    calendarDate.inMonth ? "" : "wall-calendar-date-outside",
+                    isEventDate ? "wall-calendar-date-event" : "",
+                    isEventDate && story.visited?.includes(month) ? "wall-calendar-date-visited" : "",
+                  ].filter(Boolean).join(" ");
+                  return (
+                    <span className={classes} key={calendarDate.dateKey}>
+                      {calendarDate.day}
+                      {isEventDate && <i className="wall-calendar-event-dot" />}
                     </span>
-                  ))}
-                </span>
-                <span className="object-label"><span className="object-index">02 / CALENDAR</span><span className="object-arrow">-&gt;</span></span>
+                  );
+                })}
+              </span>
+              <span className="wall-calendar-event-note" aria-hidden="true">{event.title}</span>
+              <span className="object-label"><span className="object-index">02 / CALENDAR</span><span className="object-arrow">-&gt;</span></span>
               </button>
             </div>
 
@@ -260,12 +297,8 @@ export default function Room({
             <Plant month={month} onWater={waterPlant} watered={watered} />
             {plantMessage && <span className="plant-toast" role="status">{plantMessage}</span>}
 
-            <button className="room-object journal-object" onClick={(event) => openPanel("journal", event)} type="button">
-              <span className="journal-book">
-                <span className="journal-book-title">Things I<br />want to keep</span>
-                <span className="journal-book-spark" aria-hidden="true">*</span>
-              </span>
-              <span className="book-page-stack" />
+            <button aria-label="Open the journal from the bookshelf" className="room-object journal-object" onClick={(event) => openPanel("journal", event)} type="button">
+              <PixelArtSprite className="bookshelf-pixel-art" sprite={BOOKSHELF_SPRITE} trimTransparent />
               <span className="object-label"><span className="object-index">04 / JOURNAL</span><span className="object-arrow">-&gt;</span></span>
             </button>
 
@@ -302,11 +335,13 @@ export default function Room({
             id="mobile-area-panel"
             role="tabpanel"
           >
-            <div className={`mobile-area-art${mobileArea === "window" || mobileArea === "computer" ? " mobile-area-art-sprite" : ""}`} aria-hidden="true">
+            <div className={`mobile-area-art${mobileArea === "window" || mobileArea === "computer" || mobileArea === "journal" ? " mobile-area-art-sprite" : ""}`} aria-hidden="true">
               {mobileArea === "window" ? (
                 <PixelArtSprite className="mobile-pixel-sprite" sprite={OBSERVATORY_WINDOW_SPRITE} trimTransparent />
               ) : mobileArea === "computer" ? (
                 <PixelArtSprite className="mobile-pixel-sprite" sprite={COMPUTER_DESK_SPRITE} />
+              ) : mobileArea === "journal" ? (
+                <PixelArtSprite className="mobile-pixel-sprite" sprite={BOOKSHELF_SPRITE} trimTransparent />
               ) : (
                 <>
                   <span className="mobile-art-orbit" />

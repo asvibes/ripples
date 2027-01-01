@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap");
+
 /* Landing */
 .landing-screen {
   position: relative;
@@ -1131,11 +1133,28 @@
   position: relative;
   display: block;
   width: 100%;
-  padding: 14px 12px 0;
+  padding: 10px 9px 0;
   border: 2px solid #493642;
   border-radius: 3px;
-  background: linear-gradient(145deg, #eee3c9, #d7c29d);
+  color: #514459;
+  background: #f5f1e8;
   box-shadow: 0 7px 12px rgb(12 14 28 / 28%);
+  font-family: "Gaegu", cursive;
+}
+
+.wall-calendar-artwork {
+  display: block;
+  height: 38px;
+  overflow: hidden;
+  border: 1px solid rgb(74 58 67 / 20%);
+}
+
+.wall-calendar-artwork img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
 }
 
 .calendar-rings {
@@ -1156,43 +1175,89 @@
 }
 
 .wall-calendar-head {
-  display: block;
-  margin-bottom: 10px;
-  color: #71614e;
-  font-family: var(--mono);
-  font-size: 0.52rem;
-  letter-spacing: 0.045em;
-  text-align: center;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  margin: 5px 0 4px;
+  color: #514459;
+  font-size: 1rem;
+  line-height: 1;
 }
 
-.wall-calendar-grid {
+.wall-calendar-head small {
+  color: #887b8a;
+  font-family: var(--serif);
+  font-size: 0.68em;
+}
+
+.wall-calendar-weekdays,
+.wall-calendar-dates {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 5px;
-  padding: 8px 0 12px;
-  border-top: 1px solid rgb(82 67 61 / 23%);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
 }
 
-.wall-calendar-grid > span {
+.wall-calendar-weekdays {
+  padding-bottom: 2px;
+  border-bottom: 1px dotted rgb(81 68 89 / 38%);
+}
+
+.wall-calendar-weekdays i {
+  display: grid;
+  min-width: 0;
+  place-items: center;
+  color: #514459;
+  font-family: var(--mono);
+  font-size: 0.42rem;
+  font-style: normal;
+}
+
+.wall-calendar-weekdays i:first-child { color: #c66f81; }
+
+.wall-calendar-dates {
+  padding: 2px 0 1px;
+}
+
+.wall-calendar-date {
   position: relative;
   display: grid;
-  width: 26px;
-  height: 26px;
+  min-width: 0;
+  min-height: 16px;
   place-items: center;
-  border-radius: 50%;
-  color: #897b6c;
-  background: rgb(93 76 66 / 8%);
-  font-family: var(--mono);
-  font-size: 0.63rem;
+  color: #514459;
+  font-size: 0.72rem;
+  line-height: 1;
 }
 
-.wall-calendar-grid i { font-style: normal; }
-.wall-calendar-grid .wall-calendar-current { color: #fff0cf; background: #896449; }
-.wall-calendar-grid .wall-calendar-visited:not(.wall-calendar-current) { color: #78644e; background: #e1d0ab; }
-.wall-calendar-grid b { position: absolute; right: 3px; bottom: 0; color: #9e644d; }
+.wall-calendar-date-outside { color: #b6afb5; }
+.wall-calendar-date-event { background: rgb(203 190 203 / 38%); }
+.wall-calendar-date-visited { background: rgb(210 225 204 / 58%); }
+
+.wall-calendar-event-dot {
+  position: absolute;
+  bottom: 1px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #c66f81;
+}
+
+.wall-calendar-date-visited .wall-calendar-event-dot { background: #64846c; }
+
+.wall-calendar-event-note {
+  display: block;
+  overflow: hidden;
+  margin: 2px 0 5px;
+  color: #75677a;
+  font-family: var(--mono);
+  font-size: 0.43rem;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
 .wall-calendar .object-label {
-  margin: 0 -12px;
+  margin: 0 -9px;
   border-color: #483843;
   border-radius: 0;
 }
@@ -1387,72 +1452,24 @@
 .journal-object {
   position: absolute;
   z-index: 3;
-  right: 29%;
-  bottom: 9%;
-  width: 19%;
-  min-width: 144px;
-  padding: 0 0 34px;
+  right: 27%;
+  bottom: 8%;
+  width: clamp(118px, 16%, 190px);
+  padding: 0;
   text-align: center;
 }
 
-.journal-book {
-  position: relative;
-  display: grid;
-  width: 89%;
-  height: clamp(94px, 13vw, 133px);
+.bookshelf-pixel-art {
+  width: auto;
+  height: clamp(205px, 25vw, 270px);
+  max-width: 100%;
   margin: 0 auto;
-  transform: rotate(-4deg);
-  place-items: center;
-  border: 3px solid #503641;
-  border-radius: 4px 12px 12px 4px;
-  color: #f6e3bd;
-  background: linear-gradient(105deg, #88554f, #bb7667 11%, #c58876 16%, #8a5555 95%);
-  box-shadow: 7px 8px 0 #42323d, 11px 11px 15px rgb(14 15 28 / 31%);
-}
-
-.journal-book::before {
-  position: absolute;
-  top: 5px;
-  bottom: 5px;
-  left: 12px;
-  width: 2px;
-  background: rgb(243 223 187 / 42%);
-  content: "";
-}
-
-.journal-book-title {
-  padding-left: 12px;
-  font-family: var(--serif);
-  font-size: clamp(0.72rem, 1.4vw, 1rem);
-  font-style: italic;
-  line-height: 1.3;
-  text-align: center;
-}
-
-.journal-book-spark {
-  position: absolute;
-  right: 11px;
-  bottom: 7px;
-  color: #f6d89c;
-  font-family: var(--mono);
-}
-
-.book-page-stack {
-  position: absolute;
-  z-index: -1;
-  right: 3%;
-  bottom: 24px;
-  width: 88%;
-  height: 9px;
-  transform: rotate(-4deg);
-  border-bottom: 2px solid #ddcba9;
-  border-radius: 0 0 8px 3px;
-  background: #efe1c0;
+  filter: drop-shadow(6px 7px 8px rgb(14 15 28 / 32%));
 }
 
 .journal-object .object-label {
   position: relative;
-  margin-top: 18px;
+  margin-top: 5px;
   text-align: left;
 }
 
@@ -3163,28 +3180,13 @@
     min-width: 112px;
   }
 
-  .wall-calendar {
-    padding: 11px 6px 0;
-  }
-
-  .wall-calendar-head {
-    margin-bottom: 6px;
-    font-size: 0.41rem;
-  }
-
-  .wall-calendar-grid {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 3px;
-    padding: 6px 0 8px;
-  }
-
-  .wall-calendar-grid > span {
-    width: 20px;
-    height: 20px;
-    font-size: 0.52rem;
-  }
-
-  .wall-calendar .object-label { margin: 0 -6px; }
+  .wall-calendar { padding: 8px 5px 0; }
+  .wall-calendar-artwork { height: 28px; }
+  .wall-calendar-head { margin: 4px 0 3px; font-size: 0.76rem; }
+  .wall-calendar-weekdays i { font-size: 0.34rem; }
+  .wall-calendar-date { min-height: 13px; font-size: 0.53rem; }
+  .wall-calendar-event-note { margin: 2px 0 4px; font-size: 0.34rem; }
+  .wall-calendar .object-label { margin: 0 -5px; }
 
   .desk-area {
     bottom: 11%;
@@ -3219,9 +3221,8 @@
     min-width: 118px;
   }
 
-  .journal-book { height: clamp(82px, 22vw, 105px); }
-  .journal-book-title { font-size: 0.73rem; }
-  .journal-object .object-label { margin-top: 15px; }
+  .bookshelf-pixel-art { height: clamp(175px, 29vw, 220px); }
+  .journal-object .object-label { margin-top: 7px; }
 
   .room-plant {
     right: 5%;
@@ -3277,6 +3278,7 @@
   .month-tile-name { font-size: 0.95rem; }
   .month-tile-event { font-size: 0.59rem; }
   .month-marker { width: 21px; height: 21px; }
+
 }
 
 @media (max-width: 430px) {
@@ -3291,8 +3293,16 @@
   .room-connection { max-width: 265px; }
   .scene-wall { height: 420px; }
   .calendar-hanging { top: 39%; right: 1%; width: 22%; min-width: 100px; }
+  .wall-calendar { padding: 6px 3px 0; }
+  .wall-calendar-artwork { height: 20px; }
+  .wall-calendar-head { margin: 3px 0 2px; font-size: 0.54rem; }
+  .wall-calendar-weekdays i { font-size: 0.27rem; }
+  .wall-calendar-date { min-height: 10px; font-size: 0.42rem; }
+  .wall-calendar-event-note { display: none; }
+  .wall-calendar .object-label { margin: 0 -3px; }
   .desk-area { bottom: 11%; width: 35%; }
   .journal-object { right: 24%; min-width: 111px; }
+  .bookshelf-pixel-art { height: clamp(165px, 42vw, 190px); }
   .room-plant { right: 2%; }
   .room-guide { left: 56%; }
   .object-nav-item { min-height: 58px; }
