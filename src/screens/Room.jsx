@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import SpecularButton from "../components/SpecularButton.jsx";
 import events from "../data/events-2026.json";
 import Calendar from "../room/Calendar.jsx";
 import Character from "../room/Character.jsx";
@@ -136,18 +137,52 @@ export default function Room({
         </div>
         <div className="room-topbar-end">
           {demoMode ? <span className="demo-pill">PEEK MODE</span> : story.profile ? <span className="room-handle">@{story.username}</span> : <span className="demo-pill">NO GITHUB DATA</span>}
-          <button className="ending-shortcut" onClick={jumpToEnding} type="button">Skip to the ending <span aria-hidden="true">-&gt;</span></button>
-          <button
-            className="sign-out-button"
+          <SpecularButton
+            className="room-header-action"
+            size="sm"
+            radius={18}
+            tint="#ffffff"
+            tintOpacity={0.04}
+            textColor="#f5f5f5"
+            lineColor="#ffffff"
+            baseColor="#525252"
+            intensity={1}
+            idleIntensity={0.35}
+            shineSize={10}
+            shineFade={34}
+            thickness={1.2}
+            glow={1}
+            followMouse
+            proximity={250}
+            onClick={jumpToEnding}
+          >
+            Skip to the ending
+          </SpecularButton>
+          <SpecularButton
+            className="room-header-action"
+            size="sm"
+            radius={18}
+            tint="#ffffff"
+            tintOpacity={0.04}
+            textColor="#f5f5f5"
+            lineColor="#ffffff"
+            baseColor="#525252"
+            intensity={1}
+            idleIntensity={0.35}
+            shineSize={10}
+            shineFade={34}
+            thickness={1.2}
+            glow={1}
+            followMouse
+            proximity={250}
             onClick={() => {
               if (window.confirm("Sign out and remove this browser's saved GitHub activity, notes, and recap?")) {
                 onSignOut();
               }
             }}
-            type="button"
           >
             Sign out
-          </button>
+          </SpecularButton>
         </div>
       </header>
 
